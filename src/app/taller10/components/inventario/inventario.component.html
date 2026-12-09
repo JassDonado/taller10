@@ -1,0 +1,101 @@
+<section class="inventario">
+  <header class="barra-sesion">
+    <div class="usuario">
+      @if (sesion.usuario(); as usuario) {
+        <img
+          class="avatar"
+          [src]="usuario.image"
+          [alt]="'Foto de ' + sesion.nombreCompleto()"
+          width="48"
+          height="48"
+        />
+        <div>
+          <p class="eyebrow">Sesión activa</p>
+          <p class="nombre">{{ sesion.nombreCompleto() }}</p>
+          <p class="correo">{{ usuario.email }}</p>
+        </div>
+      } @else {
+        <p class="nombre">Sesión no disponible</p>
+      }
+    </div>
+
+    <button class="boton boton-secundario" type="button" (click)="salir()">
+      Salir
+    </button>
+  </header>
+
+  <section class="resumen" aria-label="Resumen del inventario">
+    <article class="tarjeta">
+      <span class="valor">{{ inventario.totalProductos() }}</span>
+      <span class="etiqueta">productos en inventario</span>
+    </article>
+    <article class="tarjeta tarjeta-alerta">
+      <span class="valor">{{ inventario.productosAReponer().length }}</span>
+      <span class="etiqueta">productos por reponer (stock &lt; 10)</span>
+    </article>
+    <button
+      class="boton boton-secundario"
+      type="button"
+      (click)="inventario.recargar()"
+    >
+      Recargar
+    </button>
+  </section>
+
+  @if (inventario.cargaInventario.isLoading()) {
+    <div class="estado" role="status">Cargando inventario…</div>
+  } @else if (inventario.cargaInventario.error()) {
+    <div class="alerta" role="alert">
+      No se pudo cargar el inventario: {{ mensajeErrorCarga() }}
+    </div>
+  } @else {
+    <div class="panel tabla-contenedor">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col" class="numero">Precio</th>
+            <th scope="col" class="numero">Stock</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (producto of inventario.productos(); track producto.id) {
+            <tr>
+              <td>{{ producto.title }}</td>
+              <td class="numero">{{ producto.price | currency: 'USD' }}</td>
+              <td class="numero">{{ producto.stock }}</td>
+              <td>
+                @if (producto.stock < 10) {
+                  <span class="chip chip-alerta">Reponer</span>
+                } @else {
+                  <span class="chip chip-ok">Disponible</span>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="vacio" colspan="4">No hay productos para mostrar.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <section class="reponer" aria-labelledby="reponer-titulo">
+      <h3 id="reponer-titulo">Productos por reponer</h3>
+      <p class="intro">Productos con stock menor que 10.</p>
+
+      <ul class="lista-reponer">
+        @for (producto of inventario.productosAReponer(); track producto.id) {
+          <li>
+            <span>{{ producto.title }}</span>
+            <span class="chip chip-alerta">{{ producto.stock }} en stock</span>
+          </li>
+        } @empty {
+          <li class="vacio">No hay productos por reponer.</li>
+        }
+      </ul>
+    </section>
+  }
+</section>

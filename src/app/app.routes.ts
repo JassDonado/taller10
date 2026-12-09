@@ -17,6 +17,13 @@ export const routes: Routes = [
   { path: 'taller01', component: Frutas },
   { path: 'taller02', component: Taller02 },
   { path: 'taller03', component: Pedido },
+  {
+    path: 'taller10',
+    loadChildren: () =>
+      import('./taller10/taller10.routes').then(
+        (module) => module.TALLER10_ROUTES,
+      ),
+  },
   { path: 's03', component: S03 },
   { path: 'acerca', component: Acerca },
   { path: '**', redirectTo: 'mercado' },

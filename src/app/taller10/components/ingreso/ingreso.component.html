@@ -1,0 +1,72 @@
+<section class="ingreso">
+  <header class="encabezado">
+    <p class="eyebrow">Taller 10 · Acceso restringido</p>
+    <h2>Iniciar sesión</h2>
+    <p class="intro">
+      Autentícate para consultar el inventario protegido de abarrotes.
+    </p>
+  </header>
+
+  @if (error()) {
+    <div class="alerta alerta-error" role="alert">
+      {{ error() }}
+    </div>
+  }
+
+  <form class="panel formulario" [formGroup]="form" (ngSubmit)="enviar()">
+    <label for="username">Usuario</label>
+    <input
+      id="username"
+      type="text"
+      formControlName="username"
+      autocomplete="username"
+      placeholder="emilys"
+    />
+    @if (form.controls.username.touched && form.controls.username.hasError('required')) {
+      <p class="campo-error">El usuario es obligatorio.</p>
+    }
+
+    <label for="password">Contraseña</label>
+    <input
+      id="password"
+      type="password"
+      formControlName="password"
+      autocomplete="current-password"
+      placeholder="Mínimo 6 caracteres"
+    />
+    @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+      <p class="campo-error">La contraseña es obligatoria.</p>
+    }
+    @if (form.controls.password.touched && form.controls.password.hasError('minlength')) {
+      <p class="campo-error">La contraseña debe tener al menos 6 caracteres.</p>
+    }
+
+    <label for="expiresInMins">Duración del token (minutos)</label>
+    <input
+      id="expiresInMins"
+      type="number"
+      formControlName="expiresInMins"
+      min="1"
+      step="1"
+    />
+    <p class="ayuda">
+      Usa <strong>1</strong> minuto para probar la expiración del token (caso C9).
+    </p>
+    @if (form.controls.expiresInMins.touched && form.controls.expiresInMins.invalid) {
+      <p class="campo-error">La duración debe ser de al menos 1 minuto.</p>
+    }
+
+    <button class="boton" type="submit" [disabled]="form.invalid || cargando()">
+      @if (cargando()) {
+        Ingresando…
+      } @else {
+        Ingresar
+      }
+    </button>
+  </form>
+
+  <p class="pista">
+    Usuarios de prueba de DummyJSON:
+    <code>emilys / emilyspass</code> · <code>michaelw / michaelwpass</code>
+  </p>
+</section>

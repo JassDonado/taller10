@@ -1,0 +1,134 @@
+:host {
+  display: block;
+}
+
+.ingreso {
+  --ink: #17231e;
+  --muted: #6b7771;
+  --line: #e5eae6;
+  --green: #1d6848;
+  --danger: #b42318;
+  max-width: 30rem;
+  margin: 0 auto;
+  color: var(--ink);
+}
+
+.encabezado {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.7rem, 3vw, 2.1rem);
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 30px rgb(23 35 30 / 8%);
+}
+
+.formulario {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.5rem;
+}
+
+label {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fbfcfb;
+}
+
+input:focus {
+  outline: 2px solid color-mix(in srgb, var(--green) 45%, transparent);
+  outline-offset: 1px;
+  border-color: var(--green);
+}
+
+.boton {
+  margin-top: 1rem;
+  border: 0;
+  border-radius: 0.7rem;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  background: var(--green);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.boton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.alerta {
+  margin-bottom: 1rem;
+  border-radius: 0.7rem;
+  padding: 0.8rem 1rem;
+  font-weight: 600;
+}
+
+.alerta-error {
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
+  background: color-mix(in srgb, var(--danger) 10%, #fff);
+  color: var(--danger);
+}
+
+.campo-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.8rem;
+}
+
+.ayuda {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.pista {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+code {
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.3rem;
+  background: #eef2ef;
+  font-size: 0.78rem;
+}
